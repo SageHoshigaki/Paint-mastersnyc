@@ -1,3 +1,4 @@
+import {Logo} from './Logo'
 import photos from './photos.js'
 import {Estimate,startRequest} from './Estimate'
 import {HomeDetails,Doorways,Commercial,Residential,Craft,Photo} from './Stories'
@@ -33,9 +34,6 @@ const questions=[
  ['How should I prepare my home?','Take down artwork and move small, fragile items out of the room. We’ll plan around larger furniture and cover the floors before we begin.'],
  ['How long will painting take?','A single room may take a day or two. A full home or detailed cabinetry can take longer. We’ll walk through prep, drying time and access with you before setting a schedule.']
 ]
-function Logo(){return <a href="#/home" className="logo flex items-center" aria-label="PaintMastersNY home">
-<svg viewBox="0 0 48 40" width="46" fill="currentColor" aria-hidden="true"><path d="M1 35 11 6l11-4-10 29zm14 2L25 7l10-4-10 30zm13-2 9-27 10-4-9 27z"/></svg>PaintMasters<span>NY</span></a>}
-
 function route(){
  const name=location.hash.slice(2)
  return Object.hasOwn(pages,name)?name:'home'
@@ -120,7 +118,7 @@ function App(){
  {page==='finishes'&&<Finishes quote={quote}/>}
  {page==='commercial'&&<section className="property"><Photo id={19}/><div><div className="tag">Property management</div><h2>Planning a <em>turnover?</em></h2><p className="max-w-xl">For apartment turnovers, shared spaces and ongoing maintenance, include the number of units, the towns and your next move-in date.</p><button className="link" onClick={()=>quote('Property management','Unit count, locations and turnover dates: ')}>Request a property walkthrough <ArrowUpRight/></button></div></section>}
  {page==='gallery'&&<Gallery {...{services,quote,saved,toggle}}/>}
- {page==='contact'&&<section className="blockpad grid md:grid-cols-2 gap-10 bg-[#ebe8de]">
+ {page==='contact'&&<section className="blockpad grid md:grid-cols-2 gap-10 bg-[#f1f5fa]">
  <div><div className="tag">Nassau & Suffolk Counties</div><h2>Let’s talk <em>paint.</em></h2>
  <p className="max-w-md leading-relaxed">Include the rooms or surfaces, any visible wear and the dates that work for you. For commercial spaces, please mention access hours and any areas that need to stay open.</p>
  <p className="mt-6 max-w-md">Review your request here, then send it from your email app. You can attach photos there.</p>
